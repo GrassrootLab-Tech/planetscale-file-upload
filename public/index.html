@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modisoft Upload</title>
+<style>
+  :root { --bg:#f5f7f8; --card:#fff; --ink:#1d2b33; --muted:#5f6f78; --line:#dde3e7; --accent:#1f9e8f; --err:#b42318; --errbg:#fef3f2; --ok:#067647; --okbg:#ecfdf3; --warnbg:#fffaeb; --warn:#93370d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  main { max-width:980px; margin:0 auto; padding:24px 16px 60px; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; margin-bottom:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+  label { display:block; font-weight:600; font-size:13px; margin-bottom:5px; }
+  select, input { width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:7px; font:inherit; background:#fff; }
+  input[type=file] { padding:7px; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:11px 22px; font:600 15px inherit; cursor:pointer; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .msg { border-radius:8px; padding:12px 14px; margin:12px 0 0; white-space:pre-line; }
+  .msg.err { background:var(--errbg); color:var(--err); }
+  .msg.ok { background:var(--okbg); color:var(--ok); font-weight:600; }
+  .msg.warn { background:var(--warnbg); color:var(--warn); }
+  .hidden { display:none; }
+  .tablewrap { overflow-x:auto; border:1px solid var(--line); border-radius:8px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { padding:6px 9px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; }
+  th { background:#eef3f4; position:sticky; top:0; }
+  .info { color:var(--muted); font-size:13px; margin:8px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Upload a Modisoft report</h1>
+  <p class="sub">Choose the store, report and file. Uploading the same report again replaces the old data.</p>
+
+  <div class="card">
+    <div class="grid">
+      <div><label for="store">Store</label><select id="store"></select></div>
+      <div><label for="report">Report type</label><select id="report"></select></div>
+      <div id="monthBox"><label for="month">Month</label><select id="month"></select></div>
+      <div id="dayBox" class="hidden"><label for="day">Day</label><input id="day" type="date"></div>
+    </div>
+    <div style="margin-top:14px">
+      <label for="file">Report file (Excel or CSV)</label>
+      <input id="file" type="file" accept=".xlsx,.xls,.csv">
+    </div>
+    <div id="fileMsg"></div>
+  </div>
+
+  <div class="card hidden" id="previewCard">
+    <strong id="previewTitle">Preview</strong>
+    <p class="info" id="previewInfo"></p>
+    <div class="tablewrap"><table id="preview"></table></div>
+  </div>
+
+  <div class="card">
+    <button id="upload" disabled>Upload to database</button>
+    <div id="result"></div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="parse.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
