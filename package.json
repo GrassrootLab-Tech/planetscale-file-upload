@@ -1,0 +1,7 @@
+{
+  "name": "modisoft-upload",
+  "private": true,
+  "scripts": { "dev": "netlify dev" },
+  "dependencies": { "pg": "^8.12.0" },
+  "devDependencies": { "netlify-cli": "^17.0.0" }
+}
